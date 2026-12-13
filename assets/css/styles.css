@@ -1,0 +1,415 @@
+/* RESET */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    overflow-x: hidden; /* sin scroll horizontal */
+}
+
+:root {
+    --color-celeste: #95cfdb;
+    --color-verde:   #b8d044;
+    --color-oscuro:  #2c2c2c;
+    --color-blanco: #ffffff;
+    --color-gris:    #f9f9f9;
+}
+
+/* ── NAVBAR ───────────────────────────── */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background-color: var(--color-blanco);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    width: 100%;
+}
+
+.logo img { height: 60px; }
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--color-oscuro);
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--color-celeste); }
+
+/* ── HERO ─────────────────────────────
+   Altura fija: la imagen se recorta con
+   object-fit:cover, nunca se desborda
+   ─────────────────────────────────── */
+.hero-section {
+    display: block;
+    width: 50%;
+    height: 100px;       /* altura fija igual que Tecleña */
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.hero-section img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;       /* llena el área sin deformarse */
+    object-position: center;
+    display: block;
+    transition: transform 0.5s ease, filter 0.4s ease;
+}
+
+/* Efecto hover: zoom + oscurecer */
+.hero-section:hover img {
+    transform: scale(1.04);
+    filter: brightness(0.85);
+}
+
+/* ── DESTACADO ─────────────────────── */
+.destacado-section {
+    display: flex;
+    align-items: center;
+    padding: 60px 50px;
+    background-color: var(--color-blanco); /* fondo blanco sólido */
+    width: 100%;
+}
+
+.destacado-img {
+    flex: 1;
+    text-align: center;
+}
+
+.destacado-img img {
+    max-width: 80%;
+    border-radius: 10px;
+}
+
+.destacado-texto {
+    flex: 1;
+    padding: 30px;
+}
+
+.destacado-texto h2 {
+    color: var(--color-celeste);
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.destacado-texto p {
+    font-size: 1.1rem;
+    color: var(--color-oscuro);
+    line-height: 1.6;
+}
+
+/* ── BOTONES ──────────────────────── */
+.btn-primary {
+    display: inline-block;
+    background-color: var(--color-celeste);
+    color: var(--color-oscuro);
+    padding: 12px 28px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 25px;
+    margin-top: 20px;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-verde);
+    transform: scale(1.05);
+}
+
+.btn-secundario {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 22px;
+    border: 2px solid var(--color-celeste);
+    color: var(--color-celeste);
+    text-decoration: none;
+    border-radius: 20px;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+/* ── CATEGORÍAS ───────────────────── */
+.categorias-section {
+    padding: 60px 50px;
+    background-color: var(--color-gris);
+    text-align: center;
+    width: 100%;
+}
+
+.categorias-section h2 {
+    margin-bottom: 40px;
+    color: var(--color-oscuro);
+    font-size: 2rem;
+}
+
+.grid-categorias {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.categoria-card {
+    position: relative;
+    background-color: var(--color-blanco);
+    padding: 32px 24px 28px;
+    border-radius: 18px;
+    width: 280px;
+    border: 2px solid var(--color-celeste);
+    transition: all 0.4s ease;
+    cursor: pointer;
+}
+
+/* Filete interior — doble marco arquitectónico */
+.categoria-card::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid var(--color-celeste);
+    border-radius: 13px;
+    opacity: 0.35;
+    pointer-events: none;
+    transition: opacity 0.4s;
+}
+
+/* Icono de edificio esquina superior izquierda */
+.categoria-card::after {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    width: 22px;
+    height: 22px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2395cfdb' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7'/%3E%3Crect x='14' y='3' width='7' height='7'/%3E%3Crect x='3' y='14' width='7' height='7'/%3E%3Crect x='14' y='14' width='7' height='7'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.7;
+    transition: opacity 0.4s;
+}
+
+.categoria-card img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.categoria-card h3 {
+    margin-bottom: 8px;
+    color: var(--color-oscuro);
+}
+
+.categoria-card p {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.categoria-card:hover {
+    background-color: var(--color-celeste);
+    transform: translateY(-10px);
+    box-shadow: 0 12px 28px rgba(149,207,219,0.45);
+    border-color: #5aaec0;
+}
+
+.categoria-card:hover::before { border-color: rgba(255,255,255,0.6); opacity: 0.6; }
+.categoria-card:hover::after  { opacity: 0; }
+
+.categoria-card:hover h3,
+.categoria-card:hover p { color: var(--color-blanco); }
+
+.categoria-card:hover .btn-secundario {
+    border-color: var(--color-blanco);
+    color: var(--color-blanco);
+    background-color: rgba(255,255,255,0.2);
+}
+
+/* ══════════════════════════════════════════════════════
+   FOOTER
+   Gradiente con los colores del logo: celeste oscuro
+   hacia verde oscuro — mantiene legibilidad del texto
+   blanco y unifica la identidad de la marca.
+   ══════════════════════════════════════════════════════ */
+.footer {
+    background: linear-gradient(150deg, #f4ecec 0%, #ffffff 100%);
+    color: #ffffff;
+    padding: 50px 50px 20px;
+    font-size: 0.95rem;
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto 30px auto;
+}
+
+.footer-col {
+    flex: 1;
+    min-width: 250px;
+}
+
+/* — Logo — */
+.footer-logo {
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.footer-logo img {
+    width: 160px;
+    filter: drop-shadow(0 0 8px rgba(255,255,255,0.8));
+    transition: transform 0.3s ease;
+}
+
+.footer-logo img:hover {
+    transform: scale(1.05);
+}
+
+/* — Descripción bajo el logo — */
+.footer-desc {
+    color: #cccccc;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+/* — Íconos de redes sociales — */
+.footer-social {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.footer-social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--color-celeste);
+    color: #ffffff;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.footer-social a:hover {
+    background: var(--color-verde);
+    transform: scale(1.12);
+}
+
+/* — Encabezados de sección — */
+.footer-col h4 {
+    color: var(--color-celeste);
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    position: relative;
+}
+
+.footer-col h4::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 2px;
+    background-color: var(--color-verde);
+    margin-top: 8px;
+}
+
+/* Segundo h4 en la misma columna (Horarios) */
+.footer-col h4.mt {
+    margin-top: 28px;
+}
+
+/* — Párrafos y listas — */
+.footer-col p,
+.footer-col ul {
+    color: #cccccc;
+    line-height: 1.6;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.footer-col ul li i {
+    color: var(--color-verde);
+    font-size: 1.1rem;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+/* — Mapa — */
+.footer-map iframe {
+    width: 100%;
+    height: 180px;
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    margin-top: 4px;
+}
+
+/* — Barra inferior — */
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 20px;
+    color: #888888;
+    font-size: 0.85rem;
+}
+
+/* Nombre de la marca en celeste */
+.footer-brand {
+    color: var(--color-celeste);
+    font-weight: bold;
+}
+
+/* Corazón en celeste */
+.footer-heart {
+    color: var(--color-celeste);
+    font-size: 0.8rem;
+}
+
+/* ── BOTÓN CARRITO ───────────────────────────── */
+.btn-carrito {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #95cfdb;
+    color: #2c2c2c;
+    padding: 10px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.95rem;
+    transition: background 0.3s, transform 0.2s;
+    white-space: nowrap;
+}
+.btn-carrito:hover {
+    background-color: #b8d044;
+    transform: scale(1.05);
+}
+.btn-carrito i { font-size: 1.1rem; }
